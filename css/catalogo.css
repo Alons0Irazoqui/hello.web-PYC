@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Catálogo — filter bar + swatch grid.
+   ========================================================================== */
+
+.catalog-section {
+  padding-top: var(--space-lg);
+  background: var(--c-950);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-sm);
+}
+
+.swatch-card {
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.swatch-card.is-hidden {
+  display: none;
+}
+
+.swatch-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  cursor: pointer;
+}
+
+.swatch-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-out-expo);
+}
+.swatch-media img.is-loaded { opacity: 1; transform: scale(1); }
+.swatch-media:hover img { transform: scale(1.1); }
+
+.swatch-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(2,6,15,0.75));
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+.swatch-media:hover::after { opacity: 1; }
+
+.swatch-tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(2, 6, 15, 0.55);
+  backdrop-filter: blur(4px);
+  color: var(--gold-300);
+  border: 1px solid var(--border-subtle);
+}
+
+.swatch-name {
+  margin-top: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 560px) {
+  .swatch-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
